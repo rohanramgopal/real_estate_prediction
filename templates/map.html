@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Global Market Map - Real Estate Pro{% endblock %}
+
+{% block head %}
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<style>
+    #marketMap {
+        height: 600px;
+        width: 100%;
+        border-radius: 15px;
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        z-index: 1;
+    }
+    .leaflet-popup-content-wrapper {
+        background: #1a1a1a;
+        color: #fff;
+        border: 1px solid rgba(138, 118, 80, 0.5);
+        border-radius: 10px;
+    }
+    .leaflet-popup-tip {
+        background: #1a1a1a;
+    }
+    .map-badge {
+        font-size: 0.8rem;
+        padding: 3px 6px;
+        border-radius: 4px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mb-4 animate-fade-in">
+    <h2 class="fw-bold">Global Market Map</h2>
+    <p class="text-muted">Interactive GPS map showing AI-predicted real estate prices, market increments/decrements, and demand across key global regions.</p>
+</div>
+
+<div class="glass-card p-3 animate-fade-in">
+    <div id="marketMap"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+    // Initialize map centered roughly between India and Europe
+    var map = L.map('marketMap').setView([25.0, 45.0], 3);
+
+    // Add dark mode map tiles (CartoDB Dark Matter)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 20
+    }).addTo(map);
+
+    // Mock Data for Global Real Estate
+    var marketData = [
+        { name: "Bengaluru, India", lat: 12.9716, lng: 77.5946, price: "₹ 1.25 Crore", growth: "+5.2%", demand: "Very High", trend: "up" },
+        { name: "Mumbai, India", lat: 19.0760, lng: 72.8777, price: "₹ 3.50 Crore", growth: "+2.1%", demand: "High", trend: "up" },
+        { name: "New York, USA", lat: 40.7128, lng: -74.0060, price: "$ 1.2M", growth: "-1.5%", demand: "Medium", trend: "down" },
+        { name: "London, UK", lat: 51.5074, lng: -0.1278, price: "£ 850K", growth: "+0.8%", demand: "Medium", trend: "up" },
+        { name: "Dubai, UAE", lat: 25.2048, lng: 55.2708, price: "AED 2.5M", growth: "+8.4%", demand: "Very High", trend: "up" },
+        { name: "Singapore", lat: 1.3521, lng: 103.8198, price: "SGD 1.8M", growth: "+4.2%", demand: "High", trend: "up" },
+        { name: "Sydney, Australia", lat: -33.8688, lng: 151.2093, price: "AUD 1.5M", growth: "-0.5%", demand: "Low", trend: "down" }
+    ];
+
+    // Add markers and popups
+    marketData.forEach(function(data) {
+        var markerColor = data.trend === 'up' ? '#2ecc71' : '#e74c3c';
+        
+        // Custom marker icon
+        var customIcon = L.divIcon({
+            className: 'custom-div-icon',
+            html: `<div style="background-color:${markerColor}; width:15px; height:15px; border-radius:50%; border:2px solid white; box-shadow: 0 0 10px ${markerColor}"></div>`,
+            iconSize: [15, 15],
+            iconAnchor: [7, 7]
+        });
+
+        var marker = L.marker([data.lat, data.lng], {icon: customIcon}).addTo(map);
+        
+        var growthClass = data.trend === 'up' ? 'text-success' : 'text-danger';
+        var growthIcon = data.trend === 'up' ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down';
+        
+        var popupContent = `
+            <div style="min-width: 200px;">
+                <h6 class="border-bottom border-secondary pb-2 mb-2"><i class="fas fa-map-marker-alt text-primary me-2"></i>${data.name}</h6>
+                <div class="mb-2">
+                    <small class="text-muted d-block">AI Price Prediction</small>
+                    <strong class="fs-5 text-primary">${data.price}</strong>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <small class="text-muted">Market Trend</small>
+                    <span class="${growthClass} map-badge border border-secondary"><i class="fas ${growthIcon} me-1"></i>${data.growth}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">Demand Level</small>
+                    <span class="badge bg-primary map-badge">${data.demand}</span>
+                </div>
+            </div>
+        `;
+        
+        marker.bindPopup(popupContent);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Market Analysis - Real Estate Pro{% endblock %}
+
+{% block content %}
+<div class="mb-5 animate-fade-in">
+    <h2 class="fw-bold">Market Analysis Dashboard</h2>
+    <p class="text-muted">Visual insights into the Bengaluru real estate market dataset.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4 animate-fade-in" style="animation-delay: 0.2s;">
+        <div class="chart-container">
+            <h5 class="mb-4">Price Distribution</h5>
+            <img src="{{ charts.price_dist }}" alt="Price Distribution" class="img-fluid">
+        </div>
+    </div>
+    <div class="col-md-6 mb-4 animate-fade-in" style="animation-delay: 0.4s;">
+        <div class="chart-container">
+            <h5 class="mb-4">BHK Type Distribution</h5>
+            <img src="{{ charts.bhk_dist }}" alt="BHK Distribution" class="img-fluid">
+        </div>
+    </div>
+    <div class="col-md-12 mb-4 animate-fade-in" style="animation-delay: 0.6s;">
+        <div class="chart-container">
+            <h5 class="mb-4">Market Demand vs Supply Trend</h5>
+            <img src="{{ charts.demand_supply }}" alt="Demand vs Supply" class="img-fluid">
+        </div>
+    </div>
+    <div class="col-md-12 mb-4 animate-fade-in" style="animation-delay: 0.8s;">
+        <div class="chart-container">
+            <h5 class="mb-4">Top 10 Locations by Volume</h5>
+            <img src="{{ charts.top_loc }}" alt="Top Locations" class="img-fluid">
+        </div>
+    </div>
+</div>
+{% endblock %}

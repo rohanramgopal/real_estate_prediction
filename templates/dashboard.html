@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Real Estate Pro{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 animate-fade-in">
+    <div>
+        <h2 class="fw-bold">Welcome, {{ current_user.full_name }}!</h2>
+        <p class="text-muted">Here's an overview of your activity.</p>
+    </div>
+    <a href="{{ url_for('predict') }}" class="btn btn-primary"><i class="fas fa-plus me-2"></i> New Prediction</a>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-6 mb-4">
+        <div class="stat-card d-flex align-items-center justify-content-around">
+            <div class="text-start">
+                <p class="text-muted mb-0">Total Predictions</p>
+                <h2 class="fw-bold">{{ stats.total }}</h2>
+            </div>
+            <i class="fas fa-calculator"></i>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="stat-card d-flex align-items-center justify-content-around">
+            <div class="text-start">
+                <p class="text-muted mb-0">Average Price Evaluated</p>
+                <h2 class="fw-bold">{{ stats.avg_price }} L</h2>
+            </div>
+            <i class="fas fa-tags"></i>
+        </div>
+    </div>
+</div>
+
+<div class="glass-card p-4 animate-fade-in">
+    <h4 class="mb-4">Recent Predictions</h4>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Sqft</th>
+                    <th>BHK</th>
+                    <th>Price (Lakhs)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pred in recent_predictions %}
+                <tr>
+                    <td>{{ pred.formatted_date }}</td>
+                    <td>{{ pred.location }}</td>
+                    <td>{{ pred.sqft }}</td>
+                    <td>{{ pred.bhk }}</td>
+                    <td class="fw-bold text-primary">{{ pred.display_price }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-4">No predictions yet. <a href="{{ url_for('predict') }}">Start predicting!</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

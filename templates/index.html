@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Real Estate Pro{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center animate-fade-in">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Predict Your Dream Home's Price</h1>
+        <p class="lead mb-5">Advanced Machine Learning for Bengaluru Real Estate Market Analysis.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('signup') }}" class="btn btn-light btn-lg">Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 pt-5">
+    <div class="col-md-4 mb-4">
+        <div class="stat-card">
+            <i class="fas fa-brain"></i>
+            <h3>ML Prediction</h3>
+            <p>Get highly accurate price estimates based on thousands of historical data points.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="stat-card">
+            <i class="fas fa-chart-bar"></i>
+            <h3>Market Analysis</h3>
+            <p>Visualize trends and distributions across different locations in Bengaluru.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="stat-card">
+            <i class="fas fa-history"></i>
+            <h3>Prediction History</h3>
+            <p>Save and track your previous property evaluations for future reference.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 mb-5 align-items-center">
+    <div class="col-md-6">
+        <img src="{{ url_for('static', filename='images/hero_house.jpg') }}" alt="Real Estate" class="img-fluid rounded-3 shadow">
+    </div>
+    <div class="col-md-6 px-4">
+        <h2 class="mb-4">Why RealEstate Pro?</h2>
+        <p>Our system uses XGBoost Regressor, one of the most powerful algorithms, to ensure accuracy levels between 85% and 95%.</p>
+        <ul class="list-unstyled">
+            <li><i class="fas fa-check-circle text-success me-2"></i> Real-time data processing</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i> Location-based insights</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i> User-friendly dashboard</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

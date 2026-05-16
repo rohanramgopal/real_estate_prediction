@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}EMI Calculator - Real Estate Pro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center animate-fade-in">
+    <div class="col-md-10">
+        <div class="glass-card p-5">
+            <h3 class="mb-4 text-center"><i class="fas fa-calculator me-2 text-primary"></i> Real Estate Interest Calculator</h3>
+            
+            <div class="row mt-5">
+                <div class="col-md-6 pe-md-5">
+                    <div class="mb-4">
+                        <label class="form-label text-muted">Loan Amount (Principal)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent text-white border-secondary">₹</span>
+                            <input type="number" id="loanAmount" class="form-control text-white" value="5000000" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted">Annual Interest Rate (%)</label>
+                        <div class="input-group">
+                            <input type="number" id="interestRate" class="form-control text-white" value="8.5" step="0.1" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+                            <span class="input-group-text bg-transparent text-white border-secondary">%</span>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted">Loan Tenure (Years)</label>
+                        <div class="input-group">
+                            <input type="number" id="loanTenure" class="form-control text-white" value="20" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
+                            <span class="input-group-text bg-transparent text-white border-secondary">Yrs</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mt-4 mt-md-0">
+                    <div class="stat-card p-4 border-primary border-top border-4 h-100 d-flex flex-column justify-content-center" style="background: rgba(138, 118, 80, 0.1);">
+                        <div class="text-center mb-4">
+                            <span class="text-muted d-block mb-2 text-uppercase fw-bold letter-spacing-1">Monthly EMI</span>
+                            <h2 class="text-primary fw-bold display-5 mb-1" id="emiResult">₹0</h2>
+                            <span class="badge bg-secondary mb-3" id="timeResult">for 0 months</span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between border-top border-secondary pt-4 mt-2">
+                            <span class="text-muted">Total Interest Payable</span>
+                            <span class="fw-bold text-white fs-5" id="totalInterest">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between pt-3">
+                            <span class="text-muted">Total Payment (Principal + Interest)</span>
+                            <span class="fw-bold text-white fs-5" id="totalAmount">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function calculateEMI() {
+        const principal = parseFloat(document.getElementById('loanAmount').value);
+        const rate = parseFloat(document.getElementById('interestRate').value);
+        const years = parseFloat(document.getElementById('loanTenure').value);
+        
+        if (isNaN(principal) || isNaN(rate) || isNaN(years) || principal <= 0 || rate <= 0 || years <= 0) {
+            document.getElementById('emiResult').innerText = "₹0";
+            document.getElementById('totalInterest').innerText = "₹0";
+            document.getElementById('totalAmount').innerText = "₹0";
+            document.getElementById('timeResult').innerText = "for 0 months";
+            return;
+        }
+        
+        const r = rate / 12 / 100; // monthly interest rate
+        const n = years * 12; // number of months
+        
+        const emi = (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        const totalAmount = emi * n;
+        const totalInterest = totalAmount - principal;
+        
+        document.getElementById('emiResult').innerText = "₹" + Math.round(emi).toLocaleString();
+        document.getElementById('totalInterest').innerText = "₹" + Math.round(totalInterest).toLocaleString();
+        document.getElementById('totalAmount').innerText = "₹" + Math.round(totalAmount).toLocaleString();
+        document.getElementById('timeResult').innerText = "for " + n + " months";
+    }
+
+    document.getElementById('loanAmount').addEventListener('input', calculateEMI);
+    document.getElementById('interestRate').addEventListener('input', calculateEMI);
+    document.getElementById('loanTenure').addEventListener('input', calculateEMI);
+    
+    // Initial calculation
+    calculateEMI();
+</script>
+{% endblock %}

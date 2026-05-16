@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Price - Real Estate Pro{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-7">
+        <div class="glass-card p-5 animate-fade-in">
+            <h3 class="mb-4"><i class="fas fa-home me-2 text-primary"></i> Property Details</h3>
+            <form method="POST">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label">Location</label>
+                        <select name="location" class="form-control" required>
+                            <option value="" disabled selected>Select Location</option>
+                            {% for loc in locations %}
+                            <option value="{{ loc }}">{{ loc.title() }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Property Type</label>
+                        <select name="property_type" class="form-control" required>
+                            <option value="Apartment" selected>Apartment</option>
+                            <option value="Building">Building (Entire)</option>
+                            <option value="Land">Land / Plot</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Country (Global Pricing)</label>
+                        <select name="country" class="form-control" required>
+                            <option value="India" selected>India (INR)</option>
+                            <option value="USA">USA (USD)</option>
+                            <option value="UK">UK (GBP)</option>
+                            <option value="UAE">UAE (AED)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Total Square Feet</label>
+                        <input type="number" name="total_sqft" class="form-control" placeholder="e.g. 1500" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">BHK</label>
+                        <select name="bhk" class="form-control" required>
+                            <option value="1">1 BHK</option>
+                            <option value="2" selected>2 BHK</option>
+                            <option value="3">3 BHK</option>
+                            <option value="4">4 BHK</option>
+                            <option value="5">5+ BHK</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Bathrooms</label>
+                        <input type="number" name="bath" class="form-control" value="2" min="1" required>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label">Balcony</label>
+                        <input type="number" name="balcony" class="form-control" value="1" min="0" required>
+                    </div>
+                </div>
+                <button type="submit" id="predict-btn" class="btn btn-primary w-100 py-3 fw-bold">Predict Market Price</button>
+                <div id="ai-loader" class="d-none text-center mt-3">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="text-primary mt-2 fw-bold animate-pulse">AI Model Processing Real-time Data...</p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-md-5 mt-4 mt-md-0">
+        {% if prediction %}
+        <div class="stat-card p-5 border-primary border-top border-4 animate-fade-in">
+            <h4 class="text-muted mb-3">Estimated Price</h4>
+            <h1 class="display-4 fw-bold text-primary mb-3">{{ prediction }}</h1>
+            
+            <div class="d-flex justify-content-between mb-4 mt-4 p-3 bg-light rounded">
+                <div class="text-center">
+                    <span class="text-muted small d-block mb-1 fw-bold">Market Growth</span>
+                    {% if market_growth >= 0 %}
+                    <span class="badge bg-success fs-6"><i class="fas fa-arrow-trend-up"></i> +{{ market_growth }}%</span>
+                    {% else %}
+                    <span class="badge bg-danger fs-6"><i class="fas fa-arrow-trend-down"></i> {{ market_growth }}%</span>
+                    {% endif %}
+                </div>
+                <div class="text-center">
+                    <span class="text-muted small d-block mb-1 fw-bold">Demand Level</span>
+                    <span class="badge bg-primary fs-6">{{ demand_level }}</span>
+                </div>
+            </div>
+
+            <div class="alert alert-success py-2">
+                <i class="fas fa-check-circle me-2"></i> Prediction Successful!
+            </div>
+            <p class="small text-muted mt-4">Note: This estimate is based on historical data and real-time market trends. Actual prices may vary.</p>
+        </div>
+        {% else %}
+        <div class="glass-card p-5 d-flex flex-column align-items-center justify-content-center h-100 text-center">
+            <i class="fas fa-search-dollar fa-4x text-muted mb-4 opacity-25"></i>
+            <h4 class="text-muted">Enter details to see prediction</h4>
+            <p class="text-muted">Fill out the form to get an instant AI-powered valuation of the property.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+        document.getElementById('predict-btn').classList.add('d-none');
+        document.getElementById('ai-loader').classList.remove('d-none');
+    });
+</script>
+<style>
+    .animate-pulse {
+        animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+        0% { opacity: 0.5; }
+        50% { opacity: 1; }
+        100% { opacity: 0.5; }
+    }
+</style>
+{% endblock %}
